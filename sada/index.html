@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หอมละมุน</title>
+    <link rel="logo" href="yes.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8d6e63;
+            --primary-light: #a1887f;
+            --primary-dark: #6d4c41;
+            --secondary: #d7ccc8;
+            --accent: #bcaaa4;
+            --background: #faf4f0;
+            --card-bg: #ffffff;
+            --text: #4e342e;
+            --text-light: #8d6e63;
+            --border: #d7ccc8;
+            --success: #7cb342;
+            --warning: #ff9800;
+            --danger: #e57373;
+            --disabled: #b0bec5;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #faf4f0 0%, #efebe9 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .app-header h1 {
+            color: var(--primary-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .app-header h1 i {
+            color: var(--accent);
+        }
+
+        .page {
+            display: none;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .active {
+            display: block;
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(141, 110, 99, 0.2);
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        button:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            background-color: var(--disabled);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+        }
+
+        .btn-warning {
+            background-color: var(--warning);
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .status-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .status-item {
+            text-align: center;
+            padding: 15px;
+            background: var(--background);
+            border-radius: var(--radius);
+            transition: transform 0.3s;
+        }
+
+        .status-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .status-img {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 10px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border);
+            padding: 5px;
+            background: white;
+        }
+
+        .admin-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .admin-menu button {
+            padding: 20px;
+            font-size: 18px;
+            height: 100%;
+        }
+
+        .customer-list {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 10px;
+            background: var(--background);
+        }
+
+        .customer-item {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background 0.3s;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .customer-item:hover {
+            background-color: rgba(141, 110, 99, 0.1);
+        }
+
+        .customer-item.active {
+            background-color: rgba(141, 110, 99, 0.2);
+            border-left: 4px solid var(--primary);
+        }
+
+        .customer-details {
+            margin-top: 20px;
+            padding: 24px;
+            background-color: var(--background);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+
+        .cup-controls {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .cup-controls button {
+            flex: 1;
+        }
+
+        .search-box {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+
+        .search-box input {
+            padding-left: 45px;
+        }
+
+        .customer-info {
+            margin-bottom: 20px;
+            padding: 20px;
+            background: var(--background);
+            border-radius: var(--radius);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .cup-progress {
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--primary-light));
+            border-radius: 6px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .logout-btn {
+            background: transparent;
+            color: var(--text-light);
+            border: 1px solid var(--border);
+            margin-top: 20px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(229, 115, 115, 0.1);
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: var(--disabled);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            padding: 5px;
+        }
+
+        .modal-body {
+            margin-bottom: 20px;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .modal-footer button {
+            padding: 10px 20px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .page {
+                padding: 20px;
+            }
+            
+            .admin-menu {
+                grid-template-columns: 1fr;
+            }
+            
+            .cup-controls, .action-buttons {
+                flex-direction: column;
+            }
+            
+            .status-container {
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+                gap: 15px;
+            }
+            
+            .status-img {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="app-header">
+            <h1><i class="fas fa-coffee"></i> หอมละมุน</h1>
+            <p>ซื้อ 10 แก้ว แลกส่วนลด 20-. บาท</p>
+        </div>
+
+        <!-- หน้า Login -->
+        <div id="login-page" class="page active">
+            <div class="card">
+                <h2><i class="fas fa-sign-in-alt"></i> เข้าสู่ระบบ</h2>
+                <div class="form-group">
+                    <label for="username">ชื่อผู้ใช้</label>
+                    <input type="text" id="username" placeholder="กรอกชื่อผู้ใช้">
+                </div>
+                <div class="form-group">
+                    <label for="pin">PIN (4 หลัก)</label>
+                    <input type="password" id="pin" maxlength="4" placeholder="กรอก PIN 4 หลัก">
+                </div>
+                <button id="login-btn"><i class="fas fa-lock-open"></i> เข้าสู่ระบบ</button>
+            </div>
+        </div>
+
+        <!-- หน้าผู้ใช้ทั่วไป -->
+        <div id="user-page" class="page">
+            <div class="card">
+                <h2><i class="fas fa-user"></i> สถานะการแลกส่วนลด</h2>
+                <div class="customer-info">
+                    <h3 id="customer-name">ชื่อลูกค้า: -</h3>
+                    <div class="cup-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span>จำนวนแก้วที่ซื้อ:</span>
+                            <span><span id="cup-count">0</span>/10</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="status-container" id="cup-status">
+                    <!-- จะแสดงสถานะแก้วที่นี่ -->
+                </div>
+            </div>
+            <button id="logout-user" class="logout-btn"><i class="fas fa-sign-out-alt"></i> ออกจากระบบ</button>
+        </div>
+
+        <!-- หน้าแอดมิน -->
+        <div id="admin-page" class="page">
+            <h2><i class="fas fa-cogs"></i> ระบบจัดการแอดมิน</h2>
+            
+            <div class="admin-menu">
+                <button id="add-customer-btn"><i class="fas fa-user-plus"></i> เพิ่มลูกค้า</button>
+                <button id="add-cup-btn"><i class="fas fa-coffee"></i> จัดการแก้ว</button>
+                <button id="info-btn"><i class="fas fa-info-circle"></i> ข้อมูลลูกค้า</button>
+            </div>
+
+            <!-- ส่วนเพิ่มลูกค้า -->
+            <div id="add-customer-section" class="admin-section">
+                <div class="card">
+                    <h3><i class="fas fa-user-plus"></i> เพิ่มลูกค้าใหม่</h3>
+                    <div class="form-group">
+                        <label for="new-customer-name">ชื่อลูกค้า</label>
+                        <input type="text" id="new-customer-name" placeholder="กรอกชื่อลูกค้า">
+                    </div>
+                    <div class="form-group">
+                        <label for="new-customer-pin">PIN ลูกค้า</label>
+                        <input type="password" id="new-customer-pin" maxlength="4" placeholder="กรอก PIN 4 หลัก">
+                    </div>
+                    <button id="save-customer-btn"><i class="fas fa-save"></i> บันทึกลูกค้า</button>
+                </div>
+            </div>
+
+            <!-- ส่วนเพิ่มแก้ว -->
+            <div id="add-cup-section" class="admin-section" style="display: none;">
+                <div class="card">
+                    <h3><i class="fas fa-coffee"></i> จัดการแก้วให้ลูกค้า</h3>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="customer-search" placeholder="ค้นหาลูกค้า...">
+                    </div>
+                    
+                    <div class="customer-list" id="customer-list">
+                        <!-- รายชื่อลูกค้าจะแสดงที่นี่ -->
+                    </div>
+                    
+                    <div id="selected-customer" class="customer-details" style="display: none;">
+                        <h4 id="selected-customer-name">ชื่อลูกค้า: -</h4>
+                        <div class="cup-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="selected-progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span>จำนวนแก้วที่มีอยู่:</span>
+                                <span><span id="selected-cup-count">0</span>/10</span>
+                            </div>
+                        </div>
+                        <div class="cup-controls">
+                            <button id="add-cup"><i class="fas fa-plus"></i> +1 แก้ว</button>
+                            <button id="remove-cup"><i class="fas fa-minus"></i> -1 แก้ว</button>
+                            <button id="redeem-cup" disabled><i class="fas fa-gift"></i> แลกแก้ว</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ส่วนข้อมูล -->
+            <div id="info-section" class="admin-section" style="display: none;">
+                <div class="card">
+                    <h3><i class="fas fa-info-circle"></i> ข้อมูลลูกค้า</h3>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="info-search" placeholder="ค้นหาลูกค้า...">
+                    </div>
+                    
+                    <div class="customer-list" id="info-customer-list">
+                        <!-- รายชื่อลูกค้าจะแสดงที่นี่ -->
+                    </div>
+                    
+                    <div id="info-customer-details" class="customer-details" style="display: none;">
+                        <h4 id="info-customer-name">ชื่อลูกค้า: -</h4>
+                        <div class="form-group">
+                            <label for="info-customer-pin">PIN</label>
+                            <input type="text" id="info-customer-pin" maxlength="4">
+                        </div>
+                        <div class="form-group">
+                            <label for="info-customer-cups">จำนวนแก้ว</label>
+                            <input type="number" id="info-customer-cups" min="0" max="10">
+                        </div>
+                        <div class="action-buttons">
+                            <button id="update-customer-btn"><i class="fas fa-sync-alt"></i> อัปเดตข้อมูล</button>
+                            <button id="delete-customer-btn" class="btn-danger"><i class="fas fa-trash-alt"></i> ลบบัญชีนี้</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="logout-admin" class="logout-btn"><i class="fas fa-sign-out-alt"></i> ออกจากระบบ</button>
+        </div>
+    </div>
+
+    <!-- Modal สำหรับแสดงข้อความ -->
+    <div id="message-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">ข้อความ</h3>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modal-message">ข้อความจะแสดงที่นี่</p>
+            </div>
+            <div class="modal-footer">
+                <button id="modal-confirm" class="btn-success">ตกลง</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal สำหรับยืนยันการกระทำ -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="confirm-title">ยืนยันการกระทำ</h3>
+                <button class="modal-close" id="confirm-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-message">คุณต้องการดำเนินการนี้หรือไม่?</p>
+            </div>
+            <div class="modal-footer">
+                <button id="confirm-yes" class="btn-success">ใช่</button>
+                <button id="confirm-no" class="btn-danger">ไม่</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ข้อมูลตัวอย่าง
+        let customers = [
+            { id: 1, name: "สมชาย ใจดี", pin: "1234", cups: 5 },
+            { id: 2, name: "สุนิสา รักเรียน", pin: "5678", cups: 8 },
+            { id: 3, name: "ประยุทธ์ จันทร์โอชา", pin: "9999", cups: 10 }
+        ];
+
+        const adminCredentials = { username: "admin", pin: "1016" };
+        let currentUser = null;
+        let selectedCustomer = null;
+
+        // DOM Elements
+        const loginPage = document.getElementById('login-page');
+        const userPage = document.getElementById('user-page');
+        const adminPage = document.getElementById('admin-page');
+
+        const usernameInput = document.getElementById('username');
+        const pinInput = document.getElementById('pin');
+        const loginBtn = document.getElementById('login-btn');
+
+        const customerNameSpan = document.getElementById('customer-name');
+        const cupCountSpan = document.getElementById('cup-count');
+        const progressFill = document.getElementById('progress-fill');
+        const cupStatusDiv = document.getElementById('cup-status');
+
+        const addCustomerBtn = document.getElementById('add-customer-btn');
+        const addCupBtn = document.getElementById('add-cup-btn');
+        const infoBtn = document.getElementById('info-btn');
+
+        const addCustomerSection = document.getElementById('add-customer-section');
+        const addCupSection = document.getElementById('add-cup-section');
+        const infoSection = document.getElementById('info-section');
+
+        const newCustomerName = document.getElementById('new-customer-name');
+        const newCustomerPin = document.getElementById('new-customer-pin');
+        const saveCustomerBtn = document.getElementById('save-customer-btn');
+
+        const customerSearch = document.getElementById('customer-search');
+        const customerList = document.getElementById('customer-list');
+        const selectedCustomerDiv = document.getElementById('selected-customer');
+        const selectedCustomerName = document.getElementById('selected-customer-name');
+        const selectedCupCount = document.getElementById('selected-cup-count');
+        const selectedProgressFill = document.getElementById('selected-progress-fill');
+        const addCupBtnAction = document.getElementById('add-cup');
+        const removeCupBtn = document.getElementById('remove-cup');
+        const redeemCupBtn = document.getElementById('redeem-cup');
+
+        const infoSearch = document.getElementById('info-search');
+        const infoCustomerList = document.getElementById('info-customer-list');
+        const infoCustomerDetails = document.getElementById('info-customer-details');
+        const infoCustomerName = document.getElementById('info-customer-name');
+        const infoCustomerPin = document.getElementById('info-customer-pin');
+        const infoCustomerCups = document.getElementById('info-customer-cups');
+        const updateCustomerBtn = document.getElementById('update-customer-btn');
+        const deleteCustomerBtn = document.getElementById('delete-customer-btn');
+
+        const logoutUserBtn = document.getElementById('logout-user');
+        const logoutAdminBtn = document.getElementById('logout-admin');
+
+        // Modal Elements
+        const messageModal = document.getElementById('message-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMessage = document.getElementById('modal-message');
+        const modalClose = document.getElementById('modal-close');
+        const modalConfirm = document.getElementById('modal-confirm');
+
+        const confirmModal = document.getElementById('confirm-modal');
+        const confirmTitle = document.getElementById('confirm-title');
+        const confirmMessage = document.getElementById('confirm-message');
+        const confirmClose = document.getElementById('confirm-close');
+        const confirmYes = document.getElementById('confirm-yes');
+        const confirmNo = document.getElementById('confirm-no');
+
+        // Event Listeners
+        loginBtn.addEventListener('click', handleLogin);
+        addCustomerBtn.addEventListener('click', () => showAdminSection(addCustomerSection));
+        addCupBtn.addEventListener('click', () => {
+            showAdminSection(addCupSection);
+            renderCustomerList(customerList, customers, handleCustomerSelect);
+        });
+        infoBtn.addEventListener('click', () => {
+            showAdminSection(infoSection);
+            renderCustomerList(infoCustomerList, customers, handleInfoCustomerSelect);
+        });
+        saveCustomerBtn.addEventListener('click', addNewCustomer);
+        customerSearch.addEventListener('input', filterCustomers);
+        infoSearch.addEventListener('input', filterInfoCustomers);
+        addCupBtnAction.addEventListener('click', () => updateCupCount(1));
+        removeCupBtn.addEventListener('click', () => updateCupCount(-1));
+        redeemCupBtn.addEventListener('click', redeemCups);
+        updateCustomerBtn.addEventListener('click', updateCustomerInfo);
+        deleteCustomerBtn.addEventListener('click', deleteCustomer);
+        logoutUserBtn.addEventListener('click', logout);
+        logoutAdminBtn.addEventListener('click', logout);
+
+        // Modal Event Listeners
+        modalClose.addEventListener('click', () => messageModal.classList.remove('active'));
+        modalConfirm.addEventListener('click', () => messageModal.classList.remove('active'));
+        confirmClose.addEventListener('click', () => confirmModal.classList.remove('active'));
+        confirmNo.addEventListener('click', () => confirmModal.classList.remove('active'));
+
+        // ฟังก์ชันแสดง Modal
+        function showMessage(title, message) {
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+            messageModal.classList.add('active');
+        }
+
+        function showConfirm(title, message, callback) {
+            confirmTitle.textContent = title;
+            confirmMessage.textContent = message;
+            confirmModal.classList.add('active');
+            
+            // ลบ event listener ก่อนหน้า
+            confirmYes.replaceWith(confirmYes.cloneNode(true));
+            const newConfirmYes = document.getElementById('confirm-yes');
+            
+            // เพิ่ม event listener ใหม่
+            newConfirmYes.addEventListener('click', () => {
+                confirmModal.classList.remove('active');
+                callback();
+            });
+        }
+
+        // Functions
+        function handleLogin() {
+            const username = usernameInput.value.trim();
+            const pin = pinInput.value.trim();
+
+            if (!username || !pin) {
+                showMessage('ข้อมูลไม่ครบถ้วน', 'กรุณากรอกชื่อผู้ใช้และ PIN');
+                return;
+            }
+
+            // ตรวจสอบแอดมิน
+            if (username === adminCredentials.username && pin === adminCredentials.pin) {
+                currentUser = { username, isAdmin: true };
+                showPage(adminPage);
+                showAdminSection(addCustomerSection);
+                return;
+            }
+
+            // ตรวจสอบลูกค้า
+            const customer = customers.find(c => 
+                c.name.toLowerCase() === username.toLowerCase() && c.pin === pin
+            );
+
+            if (customer) {
+                currentUser = { ...customer, isAdmin: false };
+                customerNameSpan.textContent = `ชื่อลูกค้า: ${customer.name}`;
+                cupCountSpan.textContent = customer.cups;
+                updateProgressBar(progressFill, customer.cups);
+                renderCupStatus(customer.cups);
+                showPage(userPage);
+                return;
+            }
+
+            showMessage('ข้อมูลไม่ถูกต้อง', 'ชื่อผู้ใช้หรือ PIN ไม่ถูกต้อง');
+        }
+
+        function showPage(page) {
+            loginPage.classList.remove('active');
+            userPage.classList.remove('active');
+            adminPage.classList.remove('active');
+            page.classList.add('active');
+        }
+
+        function showAdminSection(section) {
+            addCustomerSection.style.display = 'none';
+            addCupSection.style.display = 'none';
+            infoSection.style.display = 'none';
+            section.style.display = 'block';
+        }
+
+        function updateProgressBar(progressBar, cupCount) {
+            progressBar.style.width = `${(cupCount / 10) * 100}%`;
+        }
+
+        function renderCupStatus(cupCount) {
+            cupStatusDiv.innerHTML = '';
+            
+            if (cupCount === 0) {
+                const emptyState = document.createElement('div');
+                emptyState.className = 'empty-state';
+                emptyState.innerHTML = `
+                    <i class="fas fa-coffee"></i>
+                    <h3>ยังไม่มีแก้วที่ซื้อ</h3>
+                    <p>เริ่มซื้อแก้วเพื่อสะสมแต้มแลกส่วนลด!</p>
+                `;
+                cupStatusDiv.appendChild(emptyState);
+                return;
+            }
+            
+            for (let i = 1; i <= 10; i++) {
+                const statusItem = document.createElement('div');
+                statusItem.className = 'status-item';
+                
+                const img = document.createElement('img');
+                img.className = 'status-img';
+                // ใช้ yes.png สำหรับแก้วที่ซื้อแล้ว และ no.png สำหรับแก้วที่ยังไม่ซื้อ
+                img.src = i <= cupCount ? 
+                    'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzAiIGZpbGw9IiM3Y2IzNDIiLz48cGF0aCBkPSJNMTggMzJsOCA4IDE2LTE2IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+' : 
+                    'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzAiIGZpbGw9IiNkZGRkZGQiLz48cGF0aCBkPSJNMjAgMjAgNDQgNDQiIHN0cm9rZT0iIzk5OSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNDQgMjAgMjAgNDQiIHN0cm9rZT0iIzk5OSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=';
+                img.alt = i <= cupCount ? 'แลกแล้ว' : 'ยังไม่แลก';
+                
+                const text = document.createElement('p');
+                text.textContent = `แก้วที่ ${i}`;
+                
+                statusItem.appendChild(img);
+                statusItem.appendChild(text);
+                cupStatusDiv.appendChild(statusItem);
+            }
+        }
+
+        function addNewCustomer() {
+            const name = newCustomerName.value.trim();
+            const pin = newCustomerPin.value.trim();
+
+            if (!name || !pin) {
+                showMessage('ข้อมูลไม่ครบถ้วน', 'กรุณากรอกชื่อลูกค้าและ PIN');
+                return;
+            }
+
+            if (pin.length !== 4 || isNaN(pin)) {
+                showMessage('รูปแบบ PIN ไม่ถูกต้อง', 'PIN ต้องเป็นตัวเลข 4 หลัก');
+                return;
+            }
+
+            // ตรวจสอบว่าชื่อซ้ำหรือไม่
+            if (customers.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+                showMessage('ข้อมูลซ้ำ', 'มีชื่อลูกค้านี้ในระบบแล้ว');
+                return;
+            }
+
+            // ตรวจสอบว่า PIN ซ้ำหรือไม่
+            if (customers.some(c => c.pin === pin)) {
+                showMessage('ข้อมูลซ้ำ', 'มี PIN นี้ในระบบแล้ว');
+                return;
+            }
+
+            const newCustomer = {
+                id: customers.length > 0 ? Math.max(...customers.map(c => c.id)) + 1 : 1,
+                name,
+                pin,
+                cups: 0
+            };
+
+            customers.push(newCustomer);
+            showMessage('สำเร็จ', `เพิ่มลูกค้า ${name} สำเร็จ`);
+            newCustomerName.value = '';
+            newCustomerPin.value = '';
+            
+            // บันทึกข้อมูลลง localStorage
+            saveData();
+        }
+
+        function renderCustomerList(container, customerArray, clickHandler) {
+            container.innerHTML = '';
+            
+            if (customerArray.length === 0) {
+                const emptyState = document.createElement('div');
+                emptyState.className = 'empty-state';
+                emptyState.innerHTML = `
+                    <i class="fas fa-users"></i>
+                    <h3>ไม่มีลูกค้าในระบบ</h3>
+                    <p>เพิ่มลูกค้าใหม่เพื่อเริ่มใช้งานระบบ</p>
+                `;
+                container.appendChild(emptyState);
+                return;
+            }
+            
+            customerArray.forEach(customer => {
+                const item = document.createElement('div');
+                item.className = 'customer-item';
+                item.innerHTML = `
+                    <div>
+                        <strong>${customer.name}</strong>
+                        <div style="font-size: 0.9em; color: var(--text-light);">PIN: ${customer.pin}</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-weight: bold; color: var(--primary);">${customer.cups}/10</div>
+                        <div style="font-size: 0.8em; color: var(--text-light);">แก้ว</div>
+                    </div>
+                `;
+                item.dataset.id = customer.id;
+                item.addEventListener('click', () => clickHandler(customer, item));
+                container.appendChild(item);
+            });
+        }
+
+        function handleCustomerSelect(customer, item) {
+            // ลบคลาส active จากทั้งหมด
+            document.querySelectorAll('.customer-item').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // เพิ่มคลาส active ให้กับรายการที่เลือก
+            if (item) item.classList.add('active');
+            
+            selectedCustomer = customer;
+            selectedCustomerName.textContent = `ชื่อลูกค้า: ${customer.name}`;
+            selectedCupCount.textContent = customer.cups;
+            updateProgressBar(selectedProgressFill, customer.cups);
+            selectedCustomerDiv.style.display = 'block';
+            
+            // อัพเดตสถานะปุ่มแลกแก้ว
+            redeemCupBtn.disabled = customer.cups < 10;
+            if (customer.cups >= 10) {
+                redeemCupBtn.classList.add('btn-success');
+            } else {
+                redeemCupBtn.classList.remove('btn-success');
+            }
+        }
+
+        function handleInfoCustomerSelect(customer, item) {
+            // ลบคลาส active จากทั้งหมด
+            document.querySelectorAll('.customer-item').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // เพิ่มคลาส active ให้กับรายการที่เลือก
+            if (item) item.classList.add('active');
+            
+            selectedCustomer = customer;
+            infoCustomerName.textContent = `ชื่อลูกค้า: ${customer.name}`;
+            infoCustomerPin.value = customer.pin;
+            infoCustomerCups.value = customer.cups;
+            infoCustomerDetails.style.display = 'block';
+        }
+
+        function filterCustomers() {
+            const searchTerm = customerSearch.value.toLowerCase();
+            const filtered = customers.filter(c => 
+                c.name.toLowerCase().includes(searchTerm) || c.pin.includes(searchTerm)
+            );
+            renderCustomerList(customerList, filtered, handleCustomerSelect);
+        }
+
+        function filterInfoCustomers() {
+            const searchTerm = infoSearch.value.toLowerCase();
+            const filtered = customers.filter(c => 
+                c.name.toLowerCase().includes(searchTerm) || c.pin.includes(searchTerm)
+            );
+            renderCustomerList(infoCustomerList, filtered, handleInfoCustomerSelect);
+        }
+
+        function updateCupCount(change) {
+            if (!selectedCustomer) return;
+            
+            const newCount = selectedCustomer.cups + change;
+            if (newCount < 0 || newCount > 10) return;
+            
+            selectedCustomer.cups = newCount;
+            selectedCupCount.textContent = newCount;
+            updateProgressBar(selectedProgressFill, newCount);
+            
+            // อัพเดตข้อมูลในอาร์เรย์ customers
+            const customerIndex = customers.findIndex(c => c.id === selectedCustomer.id);
+            if (customerIndex !== -1) {
+                customers[customerIndex].cups = newCount;
+            }
+            
+            // อัพเดตสถานะปุ่มแลกแก้ว
+            redeemCupBtn.disabled = newCount < 10;
+            if (newCount >= 10) {
+                redeemCupBtn.classList.add('btn-success');
+            } else {
+                redeemCupBtn.classList.remove('btn-success');
+            }
+            
+            // บันทึกข้อมูลลง localStorage
+            saveData();
+            
+            // อัพเดตรายการลูกค้า
+            renderCustomerList(customerList, customers, handleCustomerSelect);
+        }
+
+        function redeemCups() {
+            if (!selectedCustomer || selectedCustomer.cups < 10) return;
+            
+            showConfirm('ยืนยันการแลกแก้ว', `ยืนยันการแลกแก้วสำหรับ ${selectedCustomer.name}?`, () => {
+                selectedCustomer.cups = 0;
+                selectedCupCount.textContent = 0;
+                updateProgressBar(selectedProgressFill, 0);
+                
+                // อัพเดตข้อมูลในอาร์เรย์ customers
+                const customerIndex = customers.findIndex(c => c.id === selectedCustomer.id);
+                if (customerIndex !== -1) {
+                    customers[customerIndex].cups = 0;
+                }
+                
+                redeemCupBtn.disabled = true;
+                redeemCupBtn.classList.remove('btn-success');
+                
+                // บันทึกข้อมูลลง localStorage
+                saveData();
+                
+                // อัพเดตรายการลูกค้า
+                renderCustomerList(customerList, customers, handleCustomerSelect);
+                
+                showMessage('สำเร็จ', 'แลกแก้วสำเร็จ!');
+            });
+        }
+
+        function updateCustomerInfo() {
+            if (!selectedCustomer) return;
+            
+            const newPin = infoCustomerPin.value.trim();
+            const newCups = parseInt(infoCustomerCups.value);
+            
+            if (!newPin || newPin.length !== 4 || isNaN(newPin)) {
+                showMessage('รูปแบบ PIN ไม่ถูกต้อง', 'PIN ต้องเป็นตัวเลข 4 หลัก');
+                return;
+            }
+            
+            if (isNaN(newCups) || newCups < 0 || newCups > 10) {
+                showMessage('ข้อมูลไม่ถูกต้อง', 'จำนวนแก้วต้องอยู่ระหว่าง 0-10');
+                return;
+            }
+            
+            // ตรวจสอบว่า PIN ซ้ำหรือไม่ (ยกเว้นของตัวเอง)
+            if (customers.some(c => c.id !== selectedCustomer.id && c.pin === newPin)) {
+                showMessage('ข้อมูลซ้ำ', 'มี PIN นี้ในระบบแล้ว');
+                return;
+            }
+            
+            selectedCustomer.pin = newPin;
+            selectedCustomer.cups = newCups;
+            
+            // อัพเดตข้อมูลในอาร์เรย์ customers
+            const customerIndex = customers.findIndex(c => c.id === selectedCustomer.id);
+            if (customerIndex !== -1) {
+                customers[customerIndex].pin = newPin;
+                customers[customerIndex].cups = newCups;
+            }
+            
+            // บันทึกข้อมูลลง localStorage
+            saveData();
+            
+            // อัพเดตรายการลูกค้า
+            renderCustomerList(infoCustomerList, customers, handleInfoCustomerSelect);
+            
+            showMessage('สำเร็จ', 'อัปเดตข้อมูลลูกค้าสำเร็จ');
+        }
+
+        function deleteCustomer() {
+            if (!selectedCustomer) return;
+            
+            showConfirm('ยืนยันการลบ', `ยืนยันการลบบัญชี ${selectedCustomer.name}?`, () => {
+                customers = customers.filter(c => c.id !== selectedCustomer.id);
+                infoCustomerDetails.style.display = 'none';
+                renderCustomerList(infoCustomerList, customers, handleInfoCustomerSelect);
+                
+                // บันทึกข้อมูลลง localStorage
+                saveData();
+                
+                showMessage('สำเร็จ', 'ลบบัญชีลูกค้าสำเร็จ');
+            });
+        }
+
+        function logout() {
+            currentUser = null;
+            selectedCustomer = null;
+            usernameInput.value = '';
+            pinInput.value = '';
+            showPage(loginPage);
+        }
+
+        // ฟังก์ชันบันทึกข้อมูลลง localStorage
+        function saveData() {
+            localStorage.setItem('homlamunCustomers', JSON.stringify(customers));
+        }
+
+        // ฟังก์ชันโหลดข้อมูลจาก localStorage
+        function loadData() {
+            const savedCustomers = localStorage.getItem('homlamunCustomers');
+            if (savedCustomers) {
+                customers = JSON.parse(savedCustomers);
+            }
+        }
+
+        // เริ่มต้นแสดงสถานะแก้วสำหรับหน้า user
+        renderCupStatus(0);
+        
+        // โหลดข้อมูลจาก localStorage เมื่อเริ่มต้น
+        loadData();
+    </script>
+</body>
+</html>
